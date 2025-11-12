@@ -1,6 +1,6 @@
-# Employee Weekly Performance Report
+#Employee Weekly Performance Report
 
-employees = []  # List to store all employee data
+employees = []  #list to store all employee data
 
 # Function to calculate NPS
 def calculate_nps(promoters, detractors, passive):
@@ -10,13 +10,13 @@ def calculate_nps(promoters, detractors, passive):
     nps_score = ((promoters - detractors) / total) * 100
     return round(nps_score, 2)
 
-# Function to calculate answered rate
+#function to calculate answered rate
 def calculate_answered_rate(accepted, assigned):
     if assigned == 0:
         return 0
     return round((accepted / assigned) * 100, 2)
 
-# Function to calculate performance and check targets
+#function to calculate performance and check targets
 def performance_summary(emp):
     print("\n--- Weekly Performance Summary ---")
     print(f"Employee Name: {emp['name']}")
@@ -27,7 +27,7 @@ def performance_summary(emp):
     print(f"AHT: {emp['aht']} sec")
     print(f"Transfer Rate: {emp['transfer_rate']}%")
 
-    # Conditions for performance
+    #conditions for performance
     print("\nTarget Results:")
     if emp['nps_score'] >= 60:
         print("NPS Target Achieved")
@@ -44,7 +44,7 @@ def performance_summary(emp):
     else:
         print("AHT Target Missed")
 
-# Function to add employee data
+#function to add employee data
 def add_employee():
     try:
         name = input("Enter Employee Name: ")
@@ -58,7 +58,7 @@ def add_employee():
         aht = float(input("Enter Average Handling Time (in seconds): "))
         transfer_rate = float(input("Enter Transfer Rate (%): "))
 
-        # Calculations
+        #calculations
         nps_score = calculate_nps(promoters, detractors, passive)
         answered_rate = calculate_answered_rate(accepted, assigned)
 
@@ -77,7 +77,7 @@ def add_employee():
     except ValueError:
         print("Invalid input! Please enter correct numeric values.")
 
-# Function to view all employees
+#function to view all employees
 def view_employees():
     if not employees:
         print("No records found!")
@@ -87,7 +87,7 @@ def view_employees():
     for emp in employees:
         performance_summary(emp)
 
-# Function to save data to a file
+#function to save data to a file
 def save_to_file():
     with open("employee_report.txt", "w") as f:
         for emp in employees:
@@ -95,7 +95,7 @@ def save_to_file():
             f.write(line)
     print("Data saved successfully to employee_report.txt")
 
-# Function to load data from file
+#function to load data from file
 def load_from_file():
     try:
         with open("employee_report.txt", "r") as f:
@@ -118,7 +118,7 @@ def load_from_file():
     except FileNotFoundError:
         print("employee_report.txt not found. Please save data first.")
 
-# Menu system
+#menu system
 def menu():
     while True:
         print("\n===== Employee Weekly Performance Menu =====")
