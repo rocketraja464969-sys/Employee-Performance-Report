@@ -2,7 +2,7 @@
 
 employees = []  #list to store all employee data
 
-# Function to calculate NPS
+#function to calculate NPS
 def calculate_nps(promoters, detractors, passive):
     total = promoters + detractors + passive
     if total == 0:
